@@ -1,0 +1,11 @@
+.env
+.env.zaxira
+.env.*
+!.env.example
+data/
+data.db
+data.db.oldin-*
+venv/
+backups/
+__pycache__/
+*.pyc

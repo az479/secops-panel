@@ -1,0 +1,22 @@
+services:
+  secops:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DB_PATH=/srv/data/data.db
+      - REDIS_URL=redis://redis:6379/0
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./data:/srv/data"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on: [redis]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/status', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
