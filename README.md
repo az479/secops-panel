@@ -1,4 +1,8 @@
 # SecOps Panel (Kali Linux)
+
+**Live demo:** https://secops-panel.onrender.com
+*(bepul Render instance: birinchi kirish ~50 s uyg'onadi, restartda demo ma'lumot tozalanadi)*
+
 Ishga tushirish:  ./run.sh   →  brauzerda http://127.0.0.1:8000
 Ixtiyoriy kalitlar (ko'proq funksiya): VT_API_KEY, ABUSEIPDB_KEY, NVD_API_KEY, HIBP_KEY
 Skanerdan faqat o'z tizimlaringizda foydalaning.
